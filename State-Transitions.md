@@ -5,10 +5,10 @@ Scans
 
 Normal:
 
-* CREATED
-* QUEUED
-* STARTED
-* FINISHED
+* CREATED by the API
+* QUEUED by the API
+* STARTED by the state_worker.start_scan
+* FINISHED by session_finish or scan_start (edge case for empty plan?)
 
 Stopped:
 
