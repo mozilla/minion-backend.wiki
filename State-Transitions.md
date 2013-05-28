@@ -37,3 +37,13 @@ Failed:
 * QUEUED by the API
 * STARTED by the state_worker.start_scan
 * FAILED by the plugin_worker.run_plugin when a plugin returns a Fatal issue
+
+Sessions
+--------
+
+Normal:
+
+* CREATED
+* QUEUED
+* STARTED
+* FINISHED
