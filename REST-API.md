@@ -5,6 +5,9 @@ You can ask the plans that are available
 
 ```
 $ curl -XGET http://127.0.0.1:8383/plans
+```
+
+```
 {
   "plans": [
     {
@@ -44,6 +47,9 @@ You can see detailed information about a specific plan:
 
 ```
 $ curl -XGET http://127.0.0.1:8383/plans/basic
+```
+
+```
 {
   "plan": {
     "description": "Run basic tests",
@@ -141,6 +147,9 @@ You can start a scan against a specific host by POSTting a JSON configuration th
 $ curl -H "Content-Type: application/json" -XPOST \
   -d '{"plan":"basic", "configuration":{"target":"http://foobar"}}' \
   http://127.0.0.1:8383/scans
+```
+
+```
 {
   "success": true,
   "scan": {
@@ -334,10 +343,15 @@ $ curl -H "Content-Type: application/json" -XPOST \
   }
 }
 ```
+
 You start the scan by PUTting `START` to it's control channel:
 
+```
 $ curl -XPUT -H "Content-Type: application/json" -d START \
     http://127.0.0.1:8383/scans/4e33e9c0-0d6e-45c9-88df-3b76cc790f5d/state
+```
+
+```
 {
     "success": true
 }
@@ -576,6 +590,9 @@ You can also get a shorter version of the scan results by asking for the summmar
 
 ```
 $ curl -XGET http://127.0.0.1:8383/scans/4e33e9c0-0d6e-45c9-88df-3b76cc790f5d/summary
+```
+
+```
 {
   "success": true,
   "summary": {
