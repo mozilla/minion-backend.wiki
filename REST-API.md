@@ -7,7 +7,7 @@ You can ask the plans that are available
 $ curl -XGET http://127.0.0.1:8383/plans
 ```
 
-```
+```json
 {
   "plans": [
     {
@@ -49,7 +49,7 @@ You can see detailed information about a specific plan:
 $ curl -XGET http://127.0.0.1:8383/plans/basic
 ```
 
-```
+```json
 {
   "plan": {
     "description": "Run basic tests",
@@ -149,7 +149,7 @@ $ curl -H "Content-Type: application/json" -XPOST \
   http://127.0.0.1:8383/scans
 ```
 
-```
+```json
 {
   "success": true,
   "scan": {
@@ -351,7 +351,7 @@ $ curl -XPUT -H "Content-Type: application/json" -d START \
     http://127.0.0.1:8383/scans/4e33e9c0-0d6e-45c9-88df-3b76cc790f5d/state
 ```
 
-```
+```json
 {
     "success": true
 }
@@ -360,6 +360,9 @@ You can grab the scan by GETting it:
 
 ```
 $ curl -XGET http://127.0.0.1:8383/scans/4e33e9c0-0d6e-45c9-88df-3b76cc790f5d
+```
+
+```json
 {
   "success": true,
   "scan": {
@@ -592,7 +595,7 @@ You can also get a shorter version of the scan results by asking for the summmar
 $ curl -XGET http://127.0.0.1:8383/scans/4e33e9c0-0d6e-45c9-88df-3b76cc790f5d/summary
 ```
 
-```
+```json
 {
   "success": true,
   "summary": {
