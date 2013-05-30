@@ -3,8 +3,8 @@ Talking to the REST API
 
 You can ask the plans that are available
 
-```
-$ curl -XGET http://127.0.0.1:8383/plans
+```shell
+curl -XGET http://127.0.0.1:8383/plans
 ```
 
 ```json
