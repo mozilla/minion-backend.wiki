@@ -1,7 +1,8 @@
 Talking to the REST API
 =======================
 
-You can ask the plans that are available
+Request Available Plans
+-----------------------
 
 ```shell
 curl -XGET http://127.0.0.1:8383/plans
@@ -43,7 +44,8 @@ curl -XGET http://127.0.0.1:8383/plans
 }
 ```
     
-You can see detailed information about a specific plan:
+See details for a specific plan
+-------------------------------
 
 ```shell
 curl -XGET http://127.0.0.1:8383/plans/basic
@@ -140,6 +142,9 @@ curl -XGET http://127.0.0.1:8383/plans/basic
   "success": true
 }
 ```
+
+Create a new scan
+-----------------
 
 You can start a scan against a specific host by POSTting a JSON configuration that contains the plan name and the scan configuration:
 
@@ -344,6 +349,9 @@ curl -H "Content-Type: application/json" -XPOST \
 }
 ```
 
+Starting a scan
+---------------
+
 You start the scan by PUTting `START` to it's control channel:
 
 ```shell
@@ -355,6 +363,9 @@ curl -XPUT -H "Content-Type: application/json" -d START \
 {
     "success": true
 }
+
+Getting the scan status and results
+-----------------------------------
 
 You can grab the scan by GETting it:
 
@@ -588,6 +599,9 @@ curl -XGET http://127.0.0.1:8383/scans/4e33e9c0-0d6e-45c9-88df-3b76cc790f5d
   }
 }
 ```
+
+Getting a scan summary
+----------------------
 
 You can also get a shorter version of the scan results by asking for the summmary:
 
