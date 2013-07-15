@@ -8,6 +8,7 @@ ZAP allows the followings:
 * relam
 * Enable (I believe this enables authentication module)
 * Hide Password (not sure if this only applies to the GUI, or actually allows ZAP to hide password from logging as well)
+* session (basically add relevant session token names and values)
 
 Skipfish allows the followings:
 * auth_form
