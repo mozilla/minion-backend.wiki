@@ -2,6 +2,9 @@ The idea of this page is to brainstorm a standard Plugin API structure.
 
 ## Authentication
 
+Plan:  Expose as many options as possible and have user to indicate the type of authentication. Users generally pick the options needed for a particular authentication (we should document the required and optional options for each authentication method for each plugin).
+
+
 ZAP allows the followings:
 * username
 * password
