@@ -43,3 +43,25 @@ And we can keep a record of the type of authentication was used, minus sensitive
 
 We might want to add a method to our plugin class? 
 
+## Configuration Examples
+
+### Basic Auth
+
+```
+{ "target": "http://some.site.tld",
+  "auth": { "type": "basic",
+            "username": "bob",
+            "password": "secret",
+            "realm": "Secret Realm" } }
+```
+### Form Based
+
+```
+{ "target": "http://some.site.tld",
+  "auth": { "type": "form",
+            "form_action": "http://some.site.tld/login",
+            "form_method": "POST",
+            "form_encoding": "application/x-www-form-urlencoded",
+            "form_fields": { "username": "",
+                             "password": "secret" } }
+```
