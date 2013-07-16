@@ -59,9 +59,18 @@ We might want to add a method to our plugin class?
 ```
 { "target": "http://some.site.tld",
   "auth": { "type": "form",
-            "form_action": "http://some.site.tld/login",
-            "form_method": "POST",
-            "form_encoding": "application/x-www-form-urlencoded",
-            "form_fields": { "username": "",
-                             "password": "secret" } }
+            "action": "http://some.site.tld/login",
+            "method": "POST",
+            "encoding": "application/x-www-form-urlencoded",
+            "fields": { "username": "bob",
+                        "password": "secret" } }
+```
+
+### Persona
+
+```
+{ "target": "http://some.site.tld",
+  "auth": { "type": "persona",
+            "username": "bob@site.tld",
+            "password": "secret" } }
 ```
