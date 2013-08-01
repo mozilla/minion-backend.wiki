@@ -1,6 +1,6 @@
 The idea of this page is to brainstorm a standard Plugin API structure. 
 
-## Plugin API
+## Thoughts on updating API format
 
 Below is the response structure we expect to craft from any plugin response. This structure is used to make the issue page on the frontend. We have crafted our basic plugins to confront already. This structure is based on ZAP's output, by the way.
 
