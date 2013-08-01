@@ -1,5 +1,133 @@
 The idea of this page is to brainstorm a standard Plugin API structure. 
 
+## Plugin API
+
+Below is the response structure we expect to craft from any plugin response. This structure is used to make the issue page on the frontend. We have crafted our basic plugins to confront already. This structure is based on ZAP's output, by the way.
+
+``` python
+
+{
+  'Summary': "XSS discovered.",
+  'Description': "Bad things happen when you XSS!",
+  'Severity': 'High',
+  'URLs": [
+      {
+        'URL': 'http://foobar.com/foo',
+        'Extra': 'More information goes to here."
+      },
+      ...
+  ],
+  'FurtherInfo': [ 
+      {
+        'URL': 'https://mdn.mozilla.com',
+        'Title': 'Mozilla Developer Network'
+      },
+      ...
+  ]
+
+```
+
+Before we move on, we have to understand how current issue page is implemented.
+
+First, when we finished a ZAP scan, we first group all issues with the same "Summary" title in a single issue. Each issue in this group issue has a URL and information such as attack, attack parameter and attack evidene. We put them into the ``URLs``. i.e., from ZAP code:
+
+``` python
+                if issue['Summary'] not in issues_by_summary:
+                    issues_by_summary[issue['Summary']] = issue
+                else:
+                    issues_by_summary[issue['Summary']]['URLs'] += issue['URLs']
+```
+
+So next time when you click on an issue raised by ZAP, you might find 10 URLs under SQL injection.
+
+
+### Building richer frontend
+
+We have a difficult time rendering richer issue page because different plugins will emit different, additional fields that we need to add to the frontend. But this is not realistic because
+
+1. we end up with a poor separation of display (frontend) and plugin logic,
+2. we just can't edit the HTML to fit every single useful (really useful one) by including them in the frontend.
+
+Two options are possible, from what I understand:
+
+1. Each plugin is responsible for providing the backend a template and provide the data. The backend will have access to the template already (by looking up the plugin registr, i.e. we don't save the template into the DB just to save the paranoid here...), and when frontend asks to render we give that to the frontend. This is okay for a few plugins, but it becomes inefficient: we need to do a round trip to ask the backend / frontend to get the template, and there seems to be little use of angular.js if we go with the usual Django-template powered idea. I guess that's the right term to say it.
+
+2. Each plugin will continue to obey a format, and the report emits from each plugin will tell the frontend what header to expect, what data fall under X,Y,Z headers. Let me show you my idea. Take the soon-to-be-rewritten-and-released-CSP plugin (I have rewritten the whole thing and is just in need to craft the output):
+
+My ideal display for the not-so-intelligent CSP looks like this:
+
+![idea1](http://imgur.com/W7Id5w3.png?1)
+
+I also want a page like this (even more advance, but the picture has fewer stuff shown.. just saying)
+
+![idea2](http://i.imgur.com/NI5JUZE.png?1)
+
+As you can see, this is not possible unless we craft our own HTML entirely for each plugin. I propose the following structure loaded from plugin, and save this entire structure into the database:
+
+``` python
+{
+    "Summary": "script-srcallowsinlineJavascriptcode",
+    "Description": "InlineJavascriptcodecanmakeXSSpossible..........",
+    "Severity": "High",
+    "Report": [
+        {
+            "issues": [
+                {
+                    "Summary": "default-src 'self';",
+                    "Description": "The default-src directive whitelists ...",
+                    "indicators": [
+                        {
+                            "parsed": "TRUE",
+                            "safe": "TRUE"
+                        }
+                    ],
+                    "solutions": "NULL"
+                },
+                {
+                    "Summary": "script-src 'self' 'unsafe-inline';",
+                    "Description": "Enabling inline Javascript can make XSS possible.... ",
+                    "indicators": [
+                        {
+                            "parsed": "TRUE",
+                            "safe": "FALSE"
+                        }
+                    ],
+                    "solutions": [
+                        "GetridofinlineJScodebro"
+                    ]
+                }
+            ]
+        }
+    ],
+    "Solutions": [
+        "soln1",
+        "soln2"
+    ],
+    "Artifacts": []
+}
+```
+
+This is a lot to digest. So bear with me. The idea is not so complex:
+
+We assume the issue page is designed in certain way: It has a report section that was supposed to be our current's **URLs** section. This section is used to tell developer which set of urls belong to this particular issue (see above when we discussed how issue page is built.)
+
+Okay, so much distraction. So we have an issue page. It has a section called Report. Then we assume under this Report section, we have a vanilla ``<ul>`` like structure, exactly like the first picture I have drawn.
+
+This works for many plugins, I can easily see what's wrong, right?
+
+What if I want the second picture? That's a little nasty. The best I can come up with is by adding a level of dictionary to ``issues: [ {' header_name1': [ {'summary',  'description', 'indicator' ... } ] } ]``. Okay you are lost.. basically, we add an additional level to specify the sub header name. So if I want this list of issues to be rendered under a particular sub-header, I will place it as the value of that key....
+
+
+So to generalize, we are effectively asking the plugin to render in certain way, but it will provide us the field names and details. What is not solved is the plugin cannot specify style, cannot say I want this to be in this div... that's close to NP because then we end up just sending a template!
+
+
+So to generalize, we can run the first picture using the additional level as in the second-picutre by saying:
+
+ If a plugin does not care any sub header, they can place a ``_top`` key name and it will render the first. 
+
+
+
+ 
 ## Authentication
 
 Plan:  Expose as many options as possible and have user to indicate the type of authentication. Users generally pick the options needed for a particular authentication (we should document the required and optional options for each authentication method for each plugin).
