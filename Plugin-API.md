@@ -113,7 +113,7 @@ We assume the issue page is designed in certain way: It has a report section tha
 
 Okay, so much distraction. So we have an issue page. It has a section called Report. Then we assume under this Report section, we have a vanilla ``<ul>`` like structure, exactly like the first picture I have drawn.
 
-This works for many plugins, I can easily see what's wrong, right?
+This works for many plugins, I can easily see what's wrong, right? Some issues are GOOD, so the solution field is ``NULL`` and we will skip that when we render it. The top-level ``Solutions`` can be ``NULL``, because, in the case of CSP, a solution is usually specific to  the issue the plugin is raising. 
 
 What if I want the second picture? That's a little nasty. The best I can come up with is by adding a level of dictionary to ``issues: [ {' header_name1': [ {'summary',  'description', 'indicator' ... } ] } ]``. Okay you are lost.. basically, we add an additional level to specify the sub header name. So if I want this list of issues to be rendered under a particular sub-header, I will place it as the value of that key....
 
@@ -123,9 +123,10 @@ So to generalize, we are effectively asking the plugin to render in certain way,
 
 So to generalize, we can run the first picture using the additional level as in the second-picutre by saying:
 
- If a plugin does not care any sub header, they can place a ``_top`` key name and it will render the first. 
+If a plugin does not care any sub header, they can place a ``_top`` key name and it will render the first. 
 
 
+I haven't introduced much, but I just want to show that we can continue to restrict how the frontend supposes to render (we say it has to be in this way), but we can instruct the plugin author to supply such structure.
 
  
 ## Authentication
