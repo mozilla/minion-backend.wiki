@@ -43,7 +43,14 @@ So next time when you click on an issue raised by ZAP, you might find 10 URLs un
 
 ### Building richer frontend
 
-We have a difficult time rendering richer issue page because different plugins will emit different, additional fields that we need to add to the frontend. But this is not realistic because
+There are two schools of thoughts: 
+
+1. only tell developers what's wrong
+2. tell developers both what's wrong and output good stuff 
+
+Sometimes, it is much more helpful to do #2 and sometimes #1 is more feasiable (ZAP, for example).
+
+Sometimes we have a difficult time making our issue page richer because different plugins have different, additional fields await to be exposed. But we can't always add to the frontend:
 
 1. we end up with a poor separation of display (frontend) and plugin logic,
 2. we just can't edit the HTML to fit every single useful (really useful one) by including them in the frontend.
@@ -128,7 +135,8 @@ If a plugin does not care any sub header, they can place a ``_top`` key name and
 
 I haven't introduced much, but I just want to show that we can continue to restrict how the frontend supposes to render (we say it has to be in this way), but we can instruct the plugin author to supply such structure.
 
- 
+Yes, I still break the principle of data separation from frontend logic, but we are just violating a little. 
+
 ## Authentication
 
 Plan:  Expose as many options as possible and have user to indicate the type of authentication. Users generally pick the options needed for a particular authentication (we should document the required and optional options for each authentication method for each plugin).
