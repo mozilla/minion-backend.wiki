@@ -40,3 +40,17 @@ frontend.json
 }
 ```
 
+## YAML vs JSON
+
+In general, for user, it is easier if we let them use YAML. We can then convert YAML to JSON. Actually, YAML is a superset of JSON, there is no conversion loss. What we gain is readability and easy configuration.
+
+backend.json
+
+
+frontend.json
+
+```python
+- mongodb: 
+   host: 127.0.0.1
+   port: 27017
+```
